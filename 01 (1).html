@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TOEIC Listening Practice – OFFLINE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  max-width: 720px;
+  margin: auto;
+  padding: 16px;
+}
+input {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  font-size: 16px;
+}
+button {
+  padding: 8px 12px;
+  margin: 6px 4px;
+  font-size: 15px;
+}
+.wrong {
+  border: 2px solid red;
+}
+.answer {
+  display: none;
+  background: #f4f4f4;
+  padding: 10px;
+  margin-top: 10px;
+  border-left: 4px solid #4CAF50;
+}
+.word {
+  font-weight: bold;
+  color: darkred;
+}
+.note {
+  font-style: italic;
+  color: #444;
+}
+hr {
+  margin: 24px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="title"></h2>
+<div id="questions"></div>
+
+<script>
+// =======================
+// ✏️ DATA – CHỈ SỬA PHẦN NÀY
+// =======================
+
+/*
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+one of the women is adjusting her glasses
+one of the man is wearing his glasses
+some chairs have been arranged on a balcony
+a light fixture is hanging above a dining area
+a clock has been propped up on a shelf
+
+
+*/
+
+const lesson = {
+  title: "TOEIC Listening – OFFLINE MODE",
+  questions: [
+    {
+      text: "c1 The woman is ____ near the ____ of the building.",
+      tts: "The woman is standing near the entrance of the building.",
+      answers: [
+        { word: "standing", note: "standing near / next to" },
+        { word: "entrance", note: "bẫy với exit" }
+      ]
+    },
+    {
+      text: "c2 He is  ____ a ____.",
+      tts: "He is parking a truck.",
+      answers: [
+        { word: "parking", note: "" },
+        { word: "truck", note: "" }
+      ]
+    },
+    {
+      text: "c3 He is ____ some ____.",
+      tts: "He is lifting some furniture.",
+      answers: [
+        { word: "lifting", note: "" },
+        { word: "furniture", note: "" }
+      ]
+    },
+	{
+      text: "c4 some curtains have been closed.",
+      tts: "some curtains have been closed.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c5 some people are gathered around a desk. ",
+      tts: "some people are gathered around a desk.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c6 some one is turning on a lamp.",
+      tts: "some one is turning on a lamp.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c7 one of the women is reaching into her bag.",
+      tts: "one of the women is reaching into her bag.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c8 the women are waiting in a line.",
+      tts: "the women are waiting in a line.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c9 the man is opening a cash register.",
+      tts: "the man is opening a cash register.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c10 the man is bending over a bicycle.",
+      tts: "the man is bending over a bicycle.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c11 some picture frames are hanging on a wall.",
+      tts: "some picture frames are hanging on a wall.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c12 she is adjusting the height of an umbrella.",
+      tts: "she is adjusting the height of an umbrella.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c13 she is inspecting the tires on a vending cart.",
+      tts: "she is inspecting the tires on a vending cart.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c14 thereis a mobile food stand on a walkway.",
+      tts: "thereis a mobile food stand on a walkway.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c15 there are some cooking utensils on the ground.",
+      tts: "there are some cooking utensils on the ground.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c16 he is digging in a garden.",
+      tts: "he is digging in a garden.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c17 he is replacing some floor tiles.",
+      tts: "he is replacing some floor tiles.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c18 a customer is picking up some clothing at a dry cleaneris.",
+      tts: "a customer is picking up some clothing at a dry cleaneris.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c19 a customer is trying on a jacket.",
+      tts: "a customer is trying on a jacket.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c20 a customer is handing a worker some cash.",
+      tts: "a customer is handing a worker some cash.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c21 a worker is typing on a computer.",
+      tts: "a worker is typing on a computer.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c22 she is paying for her meal.",
+      tts: "she is paying for her meal.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c23 she is facing a refrigerated display case .",
+      tts: "she is facing a refrigerated display case .",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c24 she is ordering her lunch from a server.",
+      tts: "she is ordering her lunch from a server.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c25 he is putting vegetables into a bag.",
+      tts: "he is putting vegetables into a bag.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c26 he is setting up a tent.",
+      tts: "he is setting up a tent.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c27 the rear doors of a van are closed.",
+      tts: "the rear doors of a van are closed.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c28 some boxes have been stored inside a vehicle.",
+      tts: "some boxes have been stored inside a vehicle.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c29 the speaker is positioned next to a podium.",
+      tts: "the speaker is positioned next to a podium.",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+	{
+      text: "c30 the man is drawing a graph on a presentation board .",
+      tts: "the man is drawing a graph on a presentation board .",
+      answers: [
+        { word: "", note: "" },
+        { word: "", note: "" }
+      ]
+    },
+    
+	
+	{
+      text: "c He will ____ an ____ to confirm the meeting.",
+      tts: "He will send an email to confirm the meeting.",
+      answers: [
+        { word: "send", note: "send an email" },
+        { word: "email", note: "không dùng letter" }
+      ]
+    }
+  ]
+};
+
+// =======================
+// ⚙️ ENGINE – OFFLINE STABLE
+// =======================
+
+document.getElementById("title").innerText = lesson.title;
+const container = document.getElementById("questions");
+
+lesson.questions.forEach((q, qi) => {
+  if (!q.text) return;
+
+  const blankCount = (q.text.match(/____/g) || []).length;
+  let inputs = "";
+
+  for (let i = 0; i < blankCount; i++) {
+    inputs += `<input type="text" id="q${qi}_${i}" placeholder="Blank ${i + 1}">`;
+  }
+
+  const answerHTML = q.answers.map(a => `
+    <div>
+      <span class="word">${a.word}</span>
+      <button onclick="speak('${a.word}')">🔊</button>
+      <div class="note">${a.note}</div>
+    </div>
+  `).join("<hr>");
+
+  const div = document.createElement("div");
+  div.innerHTML = `
+    <p><strong>Question ${qi + 1}</strong></p>
+    <p>${q.text}</p>
+
+    <button onclick="speak('${q.tts}')">▶ START</button>
+
+    ${inputs}
+
+    <button onclick="check(${qi})">CHECK</button>
+
+    <div class="answer" id="answer${qi}">
+      ${answerHTML}
+    </div>
+    <hr>
+  `;
+  container.appendChild(div);
+});
+
+// =======================
+// 🔊 OFFLINE TTS (SAFE)
+// =======================
+
+function speak(text) {
+  if (!text || !window.speechSynthesis) return;
+
+  speechSynthesis.cancel();
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+
+// =======================
+// ✔ CHECK ANSWER
+// =======================
+
+function check(qi) {
+  const q = lesson.questions[qi];
+
+  q.answers.forEach((ans, i) => {
+    const input = document.getElementById(`q${qi}_${i}`);
+    if (!input) return;
+
+    input.classList.toggle(
+      "wrong",
+      input.value.trim().toLowerCase() !== ans.word.toLowerCase()
+    );
+  });
+
+  document.getElementById("answer" + qi).style.display = "block";
+}
+</script>
+
+</body>
+</html>
